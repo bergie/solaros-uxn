@@ -1,0 +1,4 @@
+/build/
+/tests/uxn_core_test
+/tests/uxn_workspace_test
+/tests/uxn_adapter_test
