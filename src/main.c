@@ -186,7 +186,6 @@ file_state(unsigned id)
  * the ROM's slug, reads see an empty file, and no Varvara device
  * semantics change. See doc/design/plumb.md, phase 3. */
 #define PLUMB_MESSAGE_MAX 2048
-#define PLUMB_DROP_MAX (SOLAR_OS_NATIVE_FS_PATH_MAX + 40)
 
 static char plumb_stage[PLUMB_MESSAGE_MAX + 1];
 static char plumb_built[PLUMB_MESSAGE_MAX + 1];
