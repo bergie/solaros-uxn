@@ -979,6 +979,10 @@ main(int argc, char **argv)
 		SOLAR_OS_NATIVE_THROUGH(solar_os_native_foreground_api_v1_t, console_gfx_release));
 	memory_service = solar_os_native_memory_get(host->get_service,
 		SOLAR_OS_NATIVE_THROUGH(solar_os_native_memory_api_v1_t, realloc_class));
+	/* Optional: without it sys/plumb behaves like a missing file and the
+	 * ROM continues standalone (plumb_available(), doc/design/plumb.md). */
+	plumb_service = solar_os_native_plumb_get(host->get_service,
+		SOLAR_OS_NATIVE_THROUGH(solar_os_native_plumb_api_v1_t, post));
 	if(!fs_service || !memory_service || !foreground) {
 		static const char message[] = "Uxn requires a compatible SolarOS firmware.\n";
 		host->write_utf8(message, sizeof(message) - 1U);
